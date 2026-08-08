@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+    <title>⌨️ يوسف تايب</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0a0e1a;color:#e0e7f0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+        .container{max-width:900px;width:100%;background:#141c2b;border-radius:24px;padding:35px;border:1px solid #2a3a5a;box-shadow:0 20px 60px rgba(0,0,0,.8),0 0 40px rgba(56,189,248,.05)}
+        .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+        .logo{font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:center;gap:10px}
+        .logo span{font-size:.8rem;color:#64748b;font-weight:400}
+        .level-badge{background:#1a2a4a;padding:6px 16px;border-radius:20px;border:1px solid #38bdf8;color:#38bdf8;font-size:.85rem;font-weight:700}
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;margin-bottom:25px;background:#0d1422;padding:18px;border-radius:14px;border:1px solid #1a2a4a}
+        .stat-item{text-align:center}
+        .stat-item .label{color:#94a3b8;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+        .stat-item .value{color:#38bdf8;font-size:1.8rem;font-weight:700;display:block;margin-top:2px}
+        .stat-item .value.green{color:#4ade80}
+        .stat-item .value.orange{color:#fbbf24}
+        .stat-item .value.pink{color:#f472b6}
+        .progress-bar{width:100%;height:4px;background:#1a2a4a;border-radius:4px;margin-bottom:25px;overflow:hidden}
+        .progress-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8);width:0%;transition:width .5s;border-radius:4px}
+        .text-display{background:#0d1422;border-radius:14px;padding:25px;border:1px solid #1a2a4a;margin-bottom:20px;min-height:120px;font-size:1.5rem;line-height:2;text-align:right;direction:rtl;font-family:'Courier New',monospace;user-select:none;letter-spacing:.5px;position:relative}
+        .char{color:#4a5a7a;transition:.1s}
+        .char.correct{color:#4ade80}
+        .char.incorrect{color:#f87171;background:rgba(248,113,113,.15);border-radius:3px}
+        .char.current{color:#38bdf8;border-bottom:3px solid #38bdf8;animation:blink .8s infinite}
+        @keyframes blink{0%,100%{border-color:#38bdf8}50%{border-color:transparent}}
+        .input-area{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+        .input-area input{flex:1;padding:14px 18px;font-size:1.1rem;border-radius:12px;border:2px solid #1a2a4a;background:#0d1422;color:#e0e7f0;outline:none;transition:.3s;min-width:200px;text-align:right;font-family:'Courier New',monospace}
+        .input-area input:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.1)}
+        .input-area input:disabled{opacity:.5;cursor:not-allowed}
+        .btn{background:linear-gradient(135deg,#38bdf8,#818cf8);color:#0a0e1a;border:none;padding:14px 28px;border-radius:12px;font-weight:700;font-size:.95rem;cursor:pointer;transition:.3s}
+        .btn:hover{transform:scale(1.03);box-shadow:0 4px 20px rgba(56,189,248,.3)}
+        .btn-outline{background:transparent;border:2px solid #1a2a4a;color:#94a3b8;padding:12px 24px;border-radius:12px;font-weight:600;font-size:.9rem;cursor:pointer;transition:.3s}
+        .btn-outline:hover{background:#1a2a4a;color:#e0e7f0}
+        .footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:10px}
+        .footer .hint{color:#64748b;font-size:.8rem}
+        .footer .hint span{color:#38bdf8}
+        .results{display:none;background:#0d1422;border-radius:14px;padding:20px;border:1px solid #4ade80;margin-top:15px;text-align:center}
+        .results.show{display:block}
+        .results .big{font-size:2.5rem;font-weight:700;color:#4ade80}
+        .results .sub{color:#94a3b8;font-size:.9rem;margin-top:5px}
+        @media(max-width:600px){.container{padding:20px}.text-display{font-size:1.1rem;padding:18px}.stats-grid{gap:8px;padding:12px}.stat-item .value{font-size:1.3rem}.logo{font-size:1.3rem}}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">⌨️ يوسف تايب <span>Pro</span></div>
+        <div class="level-badge" id="levelBadge">📚 المستوى 1</div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-item"><span class="label">⚡ السرعة</span><span class="value" id="wpmDisplay">0</span></div>
+        <div class="stat-item"><span class="label">🎯 الدقة</span><span class="value green" id="accuracyDisplay">100%</span></div>
+        <div class="stat-item"><span class="label">⏱️ الوقت</span><span class="value orange" id="timerDisplay">0</span></div>
+        <div class="stat-item"><span class="label">📊 التقدم</span><span class="value pink" id="progressDisplay">0%</span></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="text-display" id="textDisplay"></div>
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="✍️ ابدأ الكتابة هنا..." disabled autocomplete="off" spellcheck="false">
+        <button class="btn" id="restartBtn">🔄 نص جديد</button>
+    </div>
+    <div class="results" id="results">
+        <div class="big" id="resultWpm">0</div>
+        <div class="sub">كلمة في الدقيقة (WPM)</div>
+        <div class="sub" style="margin-top:8px;color:#4ade80;" id="resultAccuracy">الدقة: 100%</div>
+        <button class="btn" style="margin-top:15px;" onclick="startGame()">🔄 تدرب مجدداً</button>
+    </div>
+    <div class="footer">
+        <div class="hint">💡 اضغط <span>Ctrl + Enter</span> لإعادة المحاولة</div>
+        <div class="hint" id="charCount">0 / 0 حرف</div>
+    </div>
+</div>
+<script>
+(function(){
+'use strict';
+const texts=[
+{level:1,text:"البرمجة مهارة ممتعة ومفيدة للمستقبل وتتطلب صبرا ومثابرة مستمرة."},
+{level:1,text:"التدريب المستمر على الكتابة السريعة يختصر الكثير من الوقت والجهد."},
+{level:1,text:"العقل السليم في الجسم السليم والعمل الجاد يصنع النجاح الحقيقي."},
+{level:2,text:"تطوير البرمجيات الحديثة يعتمد على أدوات ذكية وتقنيات متطورة وحلول مبتكرة."},
+{level:2,text:"الكتابة السريعة مهارة أساسية للمبرمجين والمطورين في جميع المجالات التقنية."},
+{level:2,text:"التعلم المستمر هو مفتاح التميز في عالم التقنية المتغيرة بسرعة كبيرة."},
+{level:3,text:"الذكاء الاصطناعي يغير طريقة عملنا ويخلق فرصاً جديدة في جميع الصناعات."},
+{level:3,text:"الإبداع والابتكار هما المحركان الأساسيان للتقدم التكنولوجي في العصر الحديث."},
+{level:3,text:"الأمن السيبراني يحمي البيانات والمعلومات من التهديدات والمخاطر الإلكترونية."}
+];
+const td=document.getElementById('textDisplay'),ui=document.getElementById('userInput'),wd=document.getElementById('wpmDisplay'),ad=document.getElementById('accuracyDisplay'),tmd=document.getElementById('timerDisplay'),pd=document.getElementById('progressDisplay'),pf=document.getElementById('progressFill'),cc=document.getElementById('charCount'),rs=document.getElementById('results'),rw=document.getElementById('resultWpm'),ra=document.getElementById('resultAccuracy'),lb=document.getElementById('levelBadge'),rb=document.getElementById('restartBtn');
+let ct='',ch=[],ci=0,mk=0,tl=0,tm=null,te=0,it=!1,ifin=!1,lv=1,sc=0;
+function st(t){const d=document.createElement('div');d.textContent=t;return d.textContent}
+function rg(){const lt=texts.filter(t=>t.level===lv),ri=Math.floor(Math.random()*lt.length),sel=lt[ri]||texts[0];ct=st(sel.text);ci=0;mk=0;tl=0;te=0;it=!1;ifin=!1;rs.classList.remove('show');const cont=document.createElement('div');cont.textContent=ct;const stxt=cont.textContent;ch=stxt.split('');td.innerHTML=ch.map((c,i)=>'<span class="char'+(i===0?' current':'')+'" data-index="'+i+'">'+(c===' '?'&nbsp;':function(e){const m={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'};return m[e]||e}(c))+'</span>').join('');ui.value='';ui.disabled=!1;ui.focus();clearInterval(tm);tm=null;upd();pf.style.width='0%';pd.textContent='0%';cc.textContent='0 / '+ch.length+' حرف';lb.textContent='📚 المستوى '+lv}
+function upd(){const total=ci,cor=total-mk,acc=total>0?Math.round((cor/total)*100):100,wpm=te>0?Math.round(((ci-mk)/5)/(te/60)):0;wd.textContent=wpm>0?wpm:0;ad.textContent=acc+'%';tmd.textContent=te;const prog=ch.length>0?Math.round((ci/ch.length)*100):0;pd.textContent=prog+'%';pf.style.width=prog+'%';cc.textContent=ci+' / '+ch.length+' حرف'}
+function ft(){clearInterval(tm);tm=null;ui.disabled=!0;ifin=!0;const total=ci,cor=total-mk,acc=total>0?Math.round((cor/total)*100):100,wpm=te>0?Math.round(((ci-mk)/5)/(te/60)):0;rw.textContent=wpm>0?wpm:0;ra.textContent='الدقة: '+acc+'%';rs.classList.add('show');sc+=Math.max(0,wpm*(acc/100));if(sc>300&&lv<3){lv++;lb.textContent='📚 المستوى '+lv}upd()}
+ui.addEventListener('input',function(){if(ifin)return;const val=this.value,spans=td.querySelectorAll('.char');if(!it&&val.length>0){it=!0;tm=setInterval(()=>{te++;tmd.textContent=te;const wpm=te>0?Math.round(((ci-mk)/5)/(te/60)):0;wd.textContent=wpm>0?wpm:0},1000)}const typed=val[ci]||'',cur=spans[ci];if(typed===''){if(ci>0){ci--;const ps=spans[ci];ps.classList.remove('correct','incorrect','current');if(ci+1<spans.length)spans[ci+1].classList.remove('current');ps.classList.add('current')}}else{if(ci<ch.length){const exp=ch[ci];if(typed===exp){cur.classList.add('correct')}else{mk++;cur.classList.add('incorrect')}cur.classList.remove('current');ci++;if(ci<ch.length)spans[ci].classList.add('current')}}upd();if(ci>=ch.length)ft();if(val.length>ch.length)this.value=val.slice(0,ch.length)});
+rb.addEventListener('click',rg);
+document.addEventListener('keydown',function(e){if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();rg()}});
+window.startGame=rg;rg();
+})();
+</script>
+</body>
+</html>
